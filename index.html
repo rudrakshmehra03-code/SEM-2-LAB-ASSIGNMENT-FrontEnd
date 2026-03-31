@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SKYCAST — Atmospheric Insights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="weather-default" id="appBody">
+
+  <div class="weather-canvas" id="weatherCanvas">
+    <div class="stars-layer" id="starsLayer"></div>
+    <div class="glass-overlay"></div>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="logo">
+        <span class="logo-mark">✧</span>
+        <span class="logo-text">SKYCAST</span>
+      </div>
+      <div class="unit-toggle">
+        <button class="unit-btn active" id="btnC">°C</button>
+        <button class="unit-btn" id="btnF">°F</button>
+      </div>
+    </header>
+
+    <section class="search-section">
+      <div class="search-container">
+        <div class="search-field">
+          <input type="text" id="cityInput" class="s-input" placeholder="Search a destination..." autocomplete="off" />
+          <button class="locate-btn" id="locateBtn" title="Detect Location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          </button>
+        </div>
+        <button class="search-btn" id="searchBtn">Find Weather</button>
+      </div>
+    </section>
+
+    <div class="loader" id="loader" style="display:none">
+      <div class="loader-orb"></div>
+      <p class="loader-label">Consulting the stars...</p>
+    </div>
+
+    <main class="weather-display" id="weatherDisplay" style="display:none">
+      <div class="hero-card glass-card">
+        <div class="hero-top">
+          <span class="city-name" id="dispCity">—</span>
+          <div class="city-time" id="dispTime">—</div>
+          <div class="city-date" id="dispDate">—</div>
+          <img class="big-icon" id="dispIcon" src="" alt="weather icon"/>
+        </div>
+
+        <div class="temp-display">
+          <span class="temp-num" id="dispTemp">—</span>
+          <span class="temp-unit" id="dispUnit">°C</span>
+        </div>
+
+        <div class="condition-row">
+          <span class="cond-badge" id="dispCond">—</span>
+          <span class="feels-like" id="dispFeels">Feels like —</span>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hstat">
+            <span id="dispHumidity">—</span>
+            <span class="hstat-lbl">Humidity</span>
+          </div>
+          <div class="hstat-sep"></div>
+          <div class="hstat">
+            <span id="dispWind">—</span>
+            <span class="hstat-lbl">Wind Speed</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="history-section" id="histSection" style="display:none">
+      <div class="history-head">
+        <span class="history-label">Previous Journeys</span>
+        <button class="clear-btn" id="clearBtn">Clear</button>
+      </div>
+      <div class="history-chips" id="histList"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

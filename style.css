@@ -1,0 +1,75 @@
+:root {
+  --font-display: "Outfit", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --bg-default: linear-gradient(160deg, #2e1065 0%, #0f0720 100%);
+  --accent: #09f366;
+  --accent2: #c8f405;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --txt-primary: #f8fafc;
+  --txt-secondary: rgba(248, 250, 252, 0.6);
+  --r-lg: 32px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-default);
+  color: var(--txt-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.weather-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.app { position: relative; z-index: 10; max-width: 550px; margin: 0 auto; padding: 40px 20px; }
+
+/* Topbar & Unit Toggle */
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.logo { display: flex; align-items: center; gap: 10px; pointer-events: none; }
+.logo-mark { color: var(--accent2); font-size: 1.5rem; text-shadow: 0 0 10px var(--accent2); }
+.logo-text { font-family: var(--font-display); font-weight: 900; letter-spacing: 0.2em; }
+
+.unit-toggle { display: flex; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--glass-border); border-radius: 12px; padding: 4px; }
+.unit-btn { 
+  background: transparent; border: none; color: var(--txt-secondary); padding: 6px 14px; 
+  border-radius: 8px; cursor: pointer; transition: 0.3s; font-family: var(--font-display); font-weight: 600;
+}
+.unit-btn.active { background: var(--accent2); color: white; box-shadow: 0 0 12px rgba(244, 114, 182, 0.4); }
+
+/* Search UI */
+.search-container { display: flex; gap: 12px; margin-bottom: 25px; }
+.search-field { 
+  flex: 1; display: flex; align-items: center; background: var(--glass); border: 1px solid var(--glass-border); 
+  border-radius: 16px; padding: 0 15px; backdrop-filter: blur(10px);
+}
+.s-input { flex: 1; background: transparent; border: none; outline: none; color: white; height: 54px; font-size: 1rem; }
+.search-btn { 
+  background: linear-gradient(135deg, var(--accent), #7e22ce); border: none; border-radius: 16px; 
+  padding: 0 24px; color: white; font-weight: 600; cursor: pointer; transition: 0.3s;
+}
+.search-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4); }
+.locate-btn { background: transparent; border: none; color: var(--txt-secondary); cursor: pointer; padding: 10px; }
+
+/* Weather Card */
+.glass-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--r-lg); backdrop-filter: blur(25px); padding: 40px 20px; text-align: center; }
+.weather-display { animation: fadeIn 0.8s ease-out forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+.temp-num { font-family: var(--font-display); font-size: 6.5rem; font-weight: 900; line-height: 1; }
+.city-time { font-size: 2.2rem; font-weight: 200; margin: 10px 0; letter-spacing: 2px; }
+.hero-stats { display: flex; justify-content: space-around; margin-top: 30px; border-top: 1px solid var(--glass-border); padding-top: 25px; }
+.hstat { display: flex; flex-direction: column; gap: 4px; }
+.hstat-lbl { font-size: 0.7rem; text-transform: uppercase; color: var(--txt-secondary); letter-spacing: 1px; }
+
+/* History Section */
+.history-section { margin-top: 35px; padding: 20px; background: rgba(255, 255, 255, 0.03); border-radius: 24px; }
+.history-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent2); font-weight: 600; }
+.history-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+.hist-chip { background: rgba(168, 85, 247, 0.15); border: 1px solid var(--glass-border); color: white; padding: 10px 18px; border-radius: 50px; cursor: pointer; transition: 0.3s; }
+.hist-chip:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(168, 85, 247, 0.3); }
+.clear-btn { background: transparent; border: none; color: var(--txt-secondary); cursor: pointer; float: right; font-size: 0.75rem; }
+
+/* Stars */
+.star { position: absolute; background: white; border-radius: 50%; opacity: 0.4; animation: twinkle 4s infinite; }
+@keyframes twinkle { 50% { opacity: 1; transform: scale(1.3); } }
